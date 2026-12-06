@@ -13,11 +13,19 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.orm.jpa.JpaTransactionManager;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
 import javax.sql.DataSource;
 import java.util.HashMap;
 import java.util.Map;
 
 @Configuration
+@EnableTransactionManagement
+@EnableJpaRepositories(
+  basePackages = "com.food.auth_service.repository",
+  entityManagerFactoryRef = "primaryEntityManagerFactory",
+  transactionManagerRef = "primaryTransactionManager")
 public class PrimaryDataSourceConfiguration {
 
 @Bean
